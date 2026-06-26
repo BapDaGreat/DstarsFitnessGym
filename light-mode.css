@@ -1,0 +1,123 @@
+/* Light Mode Overrides */
+body, h1, h2, h3, h4, h5, h6, p, label, span, th, td, .dashboard-card, .settings-card, .stat-info, .stat-card, .sidebar, .sidebar-footer, .logout-link, .profile-icon, .section-header, .action-btn, .submit-btn, .view-btn, .task-form input, .task-form label, .task-list label, .member-details, .data-table, .data-table th, .data-table td, .form-group label, .form-group input, .form-group select, .form-group textarea, .modal-content, .toggle-label, .toggle-label:before {
+  color: #222 !important;
+}
+
+/* Also ensure backgrounds are light for readability */
+.dashboard-card, .settings-card, .stat-card, .members-table-container, .staff-card, .form-grid, .calendar-view, .day-schedule, .task-column, .modal-content {
+  background-color: #fff !important;
+}
+
+body {
+  background-color: #f5f5f5 !important;
+}
+
+.main {
+  background: #f5f5f5 !important;
+}
+
+.sidebar {
+  background-color: #fff !important;
+  border-right: 1px solid #e0e0e0 !important;
+}
+
+.sidebar .menu li a,
+.sidebar-footer,
+.logout-link {
+  color: #222 !important;
+}
+
+.sidebar .menu li a.active {
+  background-color: #e0e0e0 !important;
+  color: #d32f2f !important;
+  border-left: 4px solid #d32f2f !important;
+}
+
+.main .header {
+  background-color: #f8f9fa !important;
+}
+
+.data-table {
+  background-color: #fff !important;
+}
+
+.data-table th {
+  background-color: #f8f9fa !important;
+}
+
+.data-table tbody tr:hover {
+  background-color: #f1f1f1 !important;
+}
+
+input, select, textarea {
+  background-color: #fff !important;
+  border: 1px solid #ccc !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #d32f2f !important;
+}
+
+.submit-btn, .action-btn, .view-btn {
+  background-color: #d32f2f !important;
+  color: #fff !important;
+}
+
+.submit-btn:hover, .action-btn:hover, .view-btn:hover {
+  background-color: #b71c1c !important;
+}
+
+.filter-content, .modal-content {
+  background-color: #fff !important;
+}
+
+.toggle-label {
+  background-color: #e0e0e0 !important;
+}
+
+.toggle-label:before {
+  background-color: #d32f2f !important;
+}
+
+/* Make search bar visible in light mode */
+.search-container {
+  background-color: #e0e0e0 !important;
+}
+
+.search-container input {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 8px !important;
+  outline: none !important;
+  padding: 10px !important;
+  height: 40px !important;
+  box-sizing: border-box;
+}
+
+.search-container input::placeholder {
+  color: #888 !important;
+}
+
+.search-container button {
+  color: #222 !important;
+}
+
+/* Make search bar input match other text boxes and icon black */
+.search-bar input {
+  background: #fff !important;
+  border: 1px solid #ccc !important;
+  border-radius: 8px !important;
+  outline: none !important;
+  padding: 10px !important;
+  height: 40px !important;
+  box-sizing: border-box;
+}
+
+.search-bar button i {
+  color: #222 !important;
+}
+
+/* Light mode: profile icon dark */
+.profile-icon {
+  color: #222 !important;
+} 

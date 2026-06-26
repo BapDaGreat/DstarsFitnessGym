@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Member</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script type="module" src="js/addmember.js"></script>
+    <style>
+        body {
+            background: linear-gradient(to bottom, #000000, #5a0000);
+            color: #fff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #1a1a1a;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px rgba(255, 0, 0, 0.5);
+            width: 390px;
+            text-align: center;
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #ff4444;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            text-align: left;
+        }
+        input, select {
+            width: 95%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: 5px;
+            background: #333;
+            color: #fff;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .save-btn {
+            background: #ff0000;
+            color: white;
+        }
+        .save-btn:hover {
+            background: #cc0000;
+        }
+        .cancel-btn {
+            background: #444;
+            color: white;
+        }
+        .cancel-btn:hover {
+            background: #222;
+        }
+        #error-message {
+            color: #ff4444;
+            display: none;
+            margin-bottom: 10px;
+        }
+        input[readonly] {
+            background: #222 !important;
+            cursor: not-allowed;
+            color: #aaa;
+        }
+        .id-display {
+            background: #222;
+            color: #fff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            display: none;
+        }
+        .success-message {
+            color: #4CAF50;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<!-- -------------------- UPDATED 5/11 ------------------------------>
+<body>
+    <div class="container">
+        <h2><i class="fas fa-user-plus"></i> Add Member</h2>
+        <div id="error-message"></div>
+        <div id="success-message" class="success-message"></div>
+        
+        <!-- Optional: Display generated ID -->
+        <div id="id-display" class="id-display">
+            <span>Member ID: </span>
+            <span id="display-member-id"></span>
+        </div>
+        
+        <form id="add-member-form">
+            <!-- Optional: Include a hidden input for member ID -->
+            <input type="hidden" id="member-id">
+            
+            <label for="name">Name:</label>
+            <input type="text" id="name" placeholder="Enter full name" required>
+            
+            <label for="membership">Membership Type:</label>
+            <select id="membership">
+                <option value="basic">Basic</option>
+                <option value="premium">Premium</option>
+                <option value="standard">Standard</option>
+            </select>
+            
+            <label for="join-date">Join Date:</label>
+            <input type="date" id="join-date" required>
+            
+            <label for="expiry-date">Expiry Date:</label>
+            <input type="date" id="expiry-date" required>
+            
+            <button type="submit" class="save-btn"><i class="fas fa-save"></i> Save Member</button>
+            <button type="button" class="cancel-btn" onclick="window.history.back()"><i class="fas fa-times"></i> Cancel</button>
+        </form>
+    </div>
+
+    <script>
+        // Set default dates
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set today for join date
+            const today = new Date();
+            const joinDateInput = document.getElementById('join-date');
+            joinDateInput.value = today.toISOString().split('T')[0];
+            
+            // Set 1 year from now for expiry date
+            const nextYear = new Date();
+            nextYear.setFullYear(today.getFullYear() + 1);
+            const expiryDateInput = document.getElementById('expiry-date');
+            expiryDateInput.value = nextYear.toISOString().split('T')[0];
+            
+            // Function to show success message
+            window.showSuccess = function(message, memberId) {
+                const successMessage = document.getElementById('success-message');
+                successMessage.textContent = message;
+                successMessage.style.display = 'block';
+                
+                // Display the member ID if provided
+                if (memberId) {
+                    const idDisplay = document.getElementById('id-display');
+                    const displayMemberId = document.getElementById('display-member-id');
+                    displayMemberId.textContent = memberId;
+                    idDisplay.style.display = 'block';
+                }
+                
+                // Hide success message after some time
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 5000);
+            };
+        });
+    </script>
+</body>
+</html>

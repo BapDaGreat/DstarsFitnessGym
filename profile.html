@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>User Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script type="module" src="js/profile.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom, #1c1c1c, #500000);
+            color: white;
+        }
+
+        .profile-container {
+            max-width: 700px;
+            margin: 50px auto;
+            background-color: #2a2a2a;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #ff4b4b;
+        }
+
+        .profile-info {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+
+        .profile-info icon {
+           
+        }
+
+        .profile-icon {
+            font-size: 120px;
+            color: #888;
+            display: block;
+            margin: 0 auto 20px auto;
+        }
+
+        .info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info p {
+            font-size: 18px;
+            margin: 8px 0;
+        }
+
+        .info p span {
+            font-weight: bold;
+            color: #ff4b4b;
+        }
+
+        .edit-button {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .edit-button button {
+            background-color: #ff4b4b;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .edit-button button:hover {
+            background-color: #e03e3e;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <div class="profile-header">
+            <h1>User Profile</h1>
+        </div>
+        <div class="profile-info">
+            <i class="fa-solid fa-circle-user profile-icon"></i>
+            <div class="info">
+                <p><span>Name:</span> <span id="member-name"></span></p>
+                <p><span>ID:</span> <span id="member-id"></span></p>
+                <p><span>Membership:</span> <span id="member-membership"></span></p>
+                <p><span>Status:</span> <span id="member-status"></span></p>
+                <p><span>Join Date:</span> <span id="member-join-date"></span></p>
+                <p><span>Expiry Date:</span> <span id="member-expiry-date"></span></p>
+            </div>
+        </div>
+        <div class="edit-button">
+           <button onclick="redirectToSettings()">Back to Dashboard</button>
+          </div>
+    </div>
+    <script>
+        function redirectToSettings() {
+          window.location.href = "dashboard.html    ";
+        }
+      </script>
+</body>
+</html>
